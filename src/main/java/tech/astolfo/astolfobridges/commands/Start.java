@@ -21,12 +21,19 @@ import tech.astolfo.astolfobridges.Methods.scoreboard;
 
 public class Start implements CommandExecutor {
 
+    private final String mongoUri;
+
+    public Start(String mongoUri) { this.mongoUri = mongoUri; }
+    public Start() { this(null); }
+
     public static Player playerOne;
     public static Player playerTwo;
 
     @Override
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
+        if (!(sender instanceof Player)) { sender.sendMessage("Only players can start a match."); return true; }
         Object[] plyrs = Bukkit.getOnlinePlayers().toArray();
+        if (plyrs.length < 2) { sender.sendMessage(ChatColor.RED + "AstolfoBridges needs 2 online players."); return true; }
         playerOne = (Player) plyrs[0];
         playerTwo = (Player) plyrs[1];
 
@@ -35,16 +42,11 @@ public class Start implements CommandExecutor {
         Player p = (Player) sender;
         new chunks().clearWool(p);
 
-        ConnectionString conStr = new ConnectionString(
-                "INSERT YOUR URL HERE"
-        );
-        MongoClientSettings settings = MongoClientSettings.builder()
-                .applyConnectionString(conStr)
-                .retryWrites(true)
-                .build();
-        MongoClient mongoClient = MongoClients.create(settings);
-        MongoDatabase database = mongoClient.getDatabase("Minigames");
-        MongoCollection<Document> collection = database.getCollection("Portals");
+        MongoCollection<Document> collection = tech.astolfo.astolfobridges.Methods.MongoStore.connect(mongoUri);
+        if (collection == null) {
+            sender.sendMessage(ChatColor.RED + "AstolfoBridges: mongodb-uri is not configured (config.yml); cannot start a match.");
+            return true;
+        }
         Document doc = new Document("player1", playerOne.getUniqueId().toString())
                 .append("player2", playerTwo.getUniqueId().toString())
                 .append("score1", 0)
@@ -104,7 +106,7 @@ public class Start implements CommandExecutor {
         for (Player pl : Bukkit.getOnlinePlayers()) {
             pl.sendTitle(ChatColor.GREEN+"GO!", "");
             pl.setAllowFlight(false);
-            pl.playSound(pl.getLocation(), Sound.ORB_PICKUP, 10.0F, 1.0F);
+            pl.playSound(pl.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 10.0F, 1.0F);
         }
 
         new inventory().magenta(playerOne);

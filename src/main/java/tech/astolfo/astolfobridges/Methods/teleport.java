@@ -30,7 +30,7 @@ public class teleport {
         for (PotionEffect eff : p.getActivePotionEffects()) {
             p.removePotionEffect(eff.getType());
         }
-        p.playSound(p.getLocation(), Sound.ORB_PICKUP, 10.0F, 1.0F);
+        p.playSound(p.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 10.0F, 1.0F);
         p.setVelocity(new Vector(0, 0, 0));
         if(name.equals(playerTwo.getName())) {
             p.teleport(location2);

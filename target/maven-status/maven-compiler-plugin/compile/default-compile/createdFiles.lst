@@ -1,0 +1,9 @@
+tech/astolfo/astolfobridges/commands/disappear.class
+tech/astolfo/astolfobridges/commands/Start.class
+tech/astolfo/astolfobridges/Methods/teleport.class
+tech/astolfo/astolfobridges/AstolfoBridges.class
+tech/astolfo/astolfobridges/Methods/MongoStore.class
+tech/astolfo/astolfobridges/Methods/inventory.class
+tech/astolfo/astolfobridges/Listener/ABridgesListener.class
+tech/astolfo/astolfobridges/Methods/chunks.class
+tech/astolfo/astolfobridges/Methods/scoreboard.class

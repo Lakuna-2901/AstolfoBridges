@@ -17,7 +17,7 @@ public class chunks {
                 {
                     for (int y = 53; y < 75; y++)
                     {
-                        if (c.getWorld().getBlockTypeIdAt(X+x, y, Z+z) == Material.WOOL.getId())
+                        if (org.bukkit.Tag.WOOL.isTagged(c.getWorld().getBlockAt(X+x, y, Z+z).getType()))
                         {
                             c.getWorld().getBlockAt(X+x, y, Z+z).setType(Material.AIR);
                         }

@@ -6,7 +6,6 @@ import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.LeatherArmorMeta;
-import org.bukkit.material.Wool;
 
 public class inventory {
 
@@ -38,8 +37,8 @@ public class inventory {
         p.getEquipment().setBoots(lboot);
 
         p.getInventory().setItem(0, new ItemStack(Material.IRON_SWORD, 1));
-        p.getInventory().setItem(1, new Wool(DyeColor.MAGENTA).toItemStack(64));
-        p.getInventory().setItem(2, new Wool(DyeColor.MAGENTA).toItemStack(64));
+        p.getInventory().setItem(1, new org.bukkit.inventory.ItemStack(Material.MAGENTA_WOOL, 64));
+        p.getInventory().setItem(2, new org.bukkit.inventory.ItemStack(Material.MAGENTA_WOOL, 64));
         p.getInventory().setItem(3, new ItemStack(Material.GOLDEN_APPLE, 8));
         p.getInventory().setHeldItemSlot(0);
     }
@@ -65,8 +64,8 @@ public class inventory {
         p.getEquipment().setBoots(lboot);
 
         p.getInventory().setItem(0, new ItemStack(Material.IRON_SWORD, 1));
-        p.getInventory().setItem(1, new Wool(DyeColor.ORANGE).toItemStack(64));
-        p.getInventory().setItem(2, new Wool(DyeColor.ORANGE).toItemStack(64));
+        p.getInventory().setItem(1, new org.bukkit.inventory.ItemStack(Material.ORANGE_WOOL, 64));
+        p.getInventory().setItem(2, new org.bukkit.inventory.ItemStack(Material.ORANGE_WOOL, 64));
         p.getInventory().setItem(3, new ItemStack(Material.GOLDEN_APPLE, 8));
         p.getInventory().setHeldItemSlot(0);
     }

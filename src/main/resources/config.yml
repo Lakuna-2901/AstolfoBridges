@@ -1,0 +1,3 @@
+# MongoDB connection string for match scoring (database Minigames, collection Portals).
+# Leave empty to run without Mongo-backed scoring; /start will refuse to start a match.
+mongodb-uri: ""

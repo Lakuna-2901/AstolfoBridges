@@ -32,16 +32,11 @@ import static com.mongodb.client.model.Filters.eq;
 import static com.mongodb.client.model.Updates.*;
 
 public class ABridgesListener implements Listener {
-    ConnectionString conStr = new ConnectionString(
-            "INSERT YOUR URL HERE"
-    );
-    MongoClientSettings settings = MongoClientSettings.builder()
-            .applyConnectionString(conStr)
-            .retryWrites(true)
-            .build();
-    MongoClient mongoClient = MongoClients.create(settings);
-    MongoDatabase database = mongoClient.getDatabase("Minigames");
-    MongoCollection<Document> collection = database.getCollection("Portals");
+    private final MongoCollection<Document> collection;
+
+    public ABridgesListener(String mongoUri) {
+        this.collection = tech.astolfo.astolfobridges.Methods.MongoStore.connect(mongoUri);
+    }
 
 
     @EventHandler
@@ -75,7 +70,8 @@ public class ABridgesListener implements Listener {
 
     @EventHandler
     public void onMove(PlayerMoveEvent e) {
-        if (e.getPlayer().getLocation().getBlock().getType().equals(Material.PORTAL)) {
+        if (collection == null) return;
+        if (e.getPlayer().getLocation().getBlock().getType().equals(Material.NETHER_PORTAL)) {
             if (e.getPlayer().getGameMode() == GameMode.SPECTATOR) return;
             Player Lolli = new Start().playerOne;
             if (e.getPlayer().getLocation().getZ() > 25) {
@@ -96,7 +92,7 @@ public class ABridgesListener implements Listener {
                         for (Player pl : Bukkit.getOnlinePlayers()) {
                             pl.setGameMode(GameMode.SPECTATOR);
                             pl.setScoreboard(new scoreboard().gameBoard(json, pl));
-                            pl.playSound(pl.getLocation(), Sound.ENDERDRAGON_DEATH, 10.0F, 1.0F);
+                            pl.playSound(pl.getLocation(), Sound.ENTITY_ENDER_DRAGON_DEATH, 10.0F, 1.0F);
                             pl.sendTitle(e.getPlayer().getName()+" wins!", "");
                         }
                     } else {
@@ -106,7 +102,7 @@ public class ABridgesListener implements Listener {
                         for (Player pl : Bukkit.getOnlinePlayers()) {
                             pl.setScoreboard(new scoreboard().gameBoard(json, pl));
                             pl.sendTitle(ChatColor.LIGHT_PURPLE + e.getPlayer().getName() + " scored", null);
-                            pl.playSound(pl.getLocation(), Sound.ENDERDRAGON_GROWL, 10.0F, 1.0F);
+                            pl.playSound(pl.getLocation(), Sound.ENTITY_ENDER_DRAGON_GROWL, 10.0F, 1.0F);
                             new teleport().teleportBack(pl);
                         }
                     }
@@ -129,7 +125,7 @@ public class ABridgesListener implements Listener {
                         for (Player pl : Bukkit.getOnlinePlayers()) {
                             pl.setGameMode(GameMode.SPECTATOR);
                             pl.setScoreboard(new scoreboard().gameBoard(json, pl));
-                            pl.playSound(pl.getLocation(), Sound.ENDERDRAGON_DEATH, 10.0F, 1.0F);
+                            pl.playSound(pl.getLocation(), Sound.ENTITY_ENDER_DRAGON_DEATH, 10.0F, 1.0F);
                             pl.sendTitle(e.getPlayer().getName()+" wins!", "");
                         }
                     } else {
@@ -139,7 +135,7 @@ public class ABridgesListener implements Listener {
                         for (Player pl : Bukkit.getOnlinePlayers()) {
                             pl.setScoreboard(new scoreboard().gameBoard(json, pl));
                             pl.sendTitle(ChatColor.LIGHT_PURPLE + e.getPlayer().getName() + " scored", null);
-                            pl.playSound(pl.getLocation(), Sound.ENDERDRAGON_GROWL, 10.0F, 1.0F);
+                            pl.playSound(pl.getLocation(), Sound.ENTITY_ENDER_DRAGON_GROWL, 10.0F, 1.0F);
                             new teleport().teleportBack(pl);
                         }
                     }
@@ -155,7 +151,7 @@ public class ABridgesListener implements Listener {
     @EventHandler
     public void denyBreak(BlockBreakEvent e) {
         Player Lolli = Bukkit.getPlayer("LieutenantLolli");
-        if (e.getBlock().getType() != Material.WOOL && e.getPlayer() != Lolli) {
+        if (!org.bukkit.Tag.WOOL.isTagged(e.getBlock().getType()) && e.getPlayer() != Lolli) {
             e.setCancelled(true);
         }
     }
@@ -176,7 +172,8 @@ public class ABridgesListener implements Listener {
 
     @EventHandler
     public void onGoal(PlayerPortalEvent e) {
-        if (e.getPlayer().getLocation().getBlock().getType().equals(Material.ENDER_PORTAL)) {
+        if (collection == null) return;
+        if (e.getPlayer().getLocation().getBlock().getType().equals(Material.END_PORTAL)) {
             if (e.getPlayer().getGameMode() == GameMode.SPECTATOR) return;
             Player Lolli = new Start().playerOne;
             if (e.getPlayer().getLocation().getZ() > 25) {
@@ -197,7 +194,7 @@ public class ABridgesListener implements Listener {
                         for (Player pl : Bukkit.getOnlinePlayers()) {
                             pl.setGameMode(GameMode.SPECTATOR);
                             pl.setScoreboard(new scoreboard().gameBoard(json, pl));
-                            pl.playSound(pl.getLocation(), Sound.ENDERDRAGON_DEATH, 10.0F, 1.0F);
+                            pl.playSound(pl.getLocation(), Sound.ENTITY_ENDER_DRAGON_DEATH, 10.0F, 1.0F);
                             pl.sendTitle(e.getPlayer().getName()+" wins!", "");
                         }
                     } else {
@@ -207,7 +204,7 @@ public class ABridgesListener implements Listener {
                         for (Player pl : Bukkit.getOnlinePlayers()) {
                             pl.setScoreboard(new scoreboard().gameBoard(json, pl));
                             pl.sendTitle(ChatColor.LIGHT_PURPLE + e.getPlayer().getName() + " scored", null);
-                            pl.playSound(pl.getLocation(), Sound.ENDERDRAGON_GROWL, 10.0F, 1.0F);
+                            pl.playSound(pl.getLocation(), Sound.ENTITY_ENDER_DRAGON_GROWL, 10.0F, 1.0F);
                             new teleport().teleportBack(pl);
                         }
                     }
@@ -230,7 +227,7 @@ public class ABridgesListener implements Listener {
                         for (Player pl : Bukkit.getOnlinePlayers()) {
                             pl.setGameMode(GameMode.SPECTATOR);
                             pl.setScoreboard(new scoreboard().gameBoard(json, pl));
-                            pl.playSound(pl.getLocation(), Sound.ENDERDRAGON_DEATH, 10.0F, 1.0F);
+                            pl.playSound(pl.getLocation(), Sound.ENTITY_ENDER_DRAGON_DEATH, 10.0F, 1.0F);
                             pl.sendTitle(e.getPlayer().getName()+" wins!", "");
                         }
                     } else {
@@ -240,7 +237,7 @@ public class ABridgesListener implements Listener {
                         for (Player pl : Bukkit.getOnlinePlayers()) {
                             pl.setScoreboard(new scoreboard().gameBoard(json, pl));
                             pl.sendTitle(ChatColor.LIGHT_PURPLE + e.getPlayer().getName() + " scored", null);
-                            pl.playSound(pl.getLocation(), Sound.ENDERDRAGON_GROWL, 10.0F, 1.0F);
+                            pl.playSound(pl.getLocation(), Sound.ENTITY_ENDER_DRAGON_GROWL, 10.0F, 1.0F);
                             new teleport().teleportBack(pl);
                         }
                     }

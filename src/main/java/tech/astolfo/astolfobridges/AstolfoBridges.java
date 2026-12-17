@@ -12,8 +12,10 @@ public final class AstolfoBridges extends JavaPlugin {
     @Override
     public void onEnable() {
         Logger.getLogger("org.mongodb.driver").setLevel(Level.WARNING);
-        this.getServer().getPluginManager().registerEvents(new ABridgesListener(), this);
-        this.getCommand("start").setExecutor(new Start());
+        saveDefaultConfig();
+        String mongoUri = getConfig().getString("mongodb-uri", "");
+        this.getServer().getPluginManager().registerEvents(new ABridgesListener(mongoUri), this);
+        this.getCommand("start").setExecutor(new Start(mongoUri));
     }
 
     @Override
